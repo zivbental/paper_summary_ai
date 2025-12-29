@@ -1,0 +1,59 @@
+summary:
+  length: "comprehensive"  # short, medium, long, comprehensive
+  target_words: 8000
+  detail_level: "detailed"  # high-level, balanced, detailed
+  focus: "overview"  # overview, methodology, results, custom
+  custom_focus_areas: []
+  
+  sections:
+    executive_summary:
+      enabled: true
+      target_words: 500
+    introduction:
+      enabled: true
+      target_words: 300
+    methodology:
+      enabled: true
+      target_words: 300
+    results:
+      enabled: true
+      target_words: 300
+    discussion:
+      enabled: true
+      target_words: 300
+    critical_analysis:
+      enabled: true
+      target_words: 300
+    conclusion:
+      enabled: true
+      target_words: 300
+
+model:
+  provider: "deepinfra"
+  model_name: "moonshotai/Kimi-K2-Instruct-0905"
+  base_url: "https://api.deepinfra.com/v1/openai"
+  temperature: 0.3
+  max_tokens_per_section: 8000
+  context_window: 256000  # Kimi-K2 supports up to 256K tokens
+
+processing:
+  chunking_strategy: "section-based"
+  include_full_context: true  # Include full paper in each section prompt
+  synthesis_pass: false  # Disabled to preserve all section content
+
+audio_formatting:
+  enabled: true
+  number_format: "spoken"  # "spoken" (five point three) or "numeric" (5.3)
+  pause_markers: true  # Add markers for natural pauses
+  section_transitions: true  # Smooth transitions between sections
+
+audio_generation:
+  enabled: true
+  model: "hexgrad/Kokoro-82M"
+  voice: "af_heart"  # Options: af_heart, af_sky, af_nicole
+  output_format: "mp3"  # mp3 or wav
+  chunk_size_chars: 250  # Max characters per TTS chunk (strict limit)
+  min_chunk_file_size: 1000  # Minimum bytes for valid chunk
+  parallel_enabled: true
+  max_workers_tts: 10  # Parallel chunk generation
+

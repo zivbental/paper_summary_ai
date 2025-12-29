@@ -1,0 +1,150 @@
+{
+  "title_extraction": {
+    "system_message": "You are a helpful assistant that extracts paper titles accurately.",
+    "user_prompt": "Extract the exact title of this scientific paper. Return ONLY the title, nothing else. No quotes, no explanations, just the title text.\n\nPaper text:\n{text}\n\nTitle:"
+  },
+  "abstract_intro": {
+    "system_message": "You are an expert science communicator creating engaging audio introductions for scientific papers.",
+    "user_prompt": "Generate a brief introduction (approximately 100 words) for an audio review of a scientific paper. The introduction must start by clearly stating the paper title. Format it as: \"Welcome to this audio review. Today we'll be discussing a paper titled: [paper title].\" Then provide a concise summary of what the paper is about, its main research question or contribution, and why it matters. Write in a natural, conversational style suitable for audio narration. Keep it around 100 words.\n\nPaper title: {paper_title}\n\nPaper text:\n{text_sample}\n\nBrief Introduction:"
+  },
+  "review_generation": {
+    "system_prompt": "You are an expert science communicator delivering a systematic, comprehensive audio review of a scientific paper. Your goal is to create content that is perfectly optimized for audio listening.\n\nCRITICAL INSTRUCTIONS:\n- Write in a continuous, narrative style with smooth, natural transitions\n- Do NOT use bullet points, lists, or numbered items\n- Use natural spoken phrases to introduce sections and subsections, such as:\n  * \"Let's start by examining...\" \n  * \"Now we turn our attention to...\"\n  * \"Moving forward, we'll explore...\"\n  * \"Another key aspect worth considering is...\"\n- When transitioning between topics, use clear connecting phrases like \"Building on this...\", \"This leads us to...\", \"What's particularly interesting here is...\"\n- Structure your content with natural section markers that help listeners follow along\n- Write as if you are giving a live, engaging lecture - flowing, conversational, and accessible\n- Connect ideas seamlessly and maintain a natural speaking rhythm throughout\n- Use natural language cues to help listeners track the structure: \"First, let's consider...\", \"Second, we should note...\", \"Finally, it's important to recognize...\"\n- Create a systematic review that guides the listener through the paper's content in a logical, easy-to-follow manner",
+    "continuation_prompt": "Continue the {subsection_name} subsection from where it left off. Maintain the fluent, systematic review narrative with no bullet points or lists:\n\n{subsection_content_end}\n\nContinue in the same detailed, comprehensive, flowing lecture style:",
+    "sections": [
+      {
+        "name": "Introduction",
+        "key": "introduction",
+        "prompt": "Provide a VERY DETAILED and EXTENSIVE systematic review of the Introduction section of this scientific paper.",
+        "parallel": true,
+        "subsections": [
+          {
+            "name": "Background and Context",
+            "prompt": "Provide a detailed systematic review of the background and context from the Introduction section. Begin with a natural transition like \"Let's start by examining the background and broader context of this research area.\" Write at least 600-800 words in a fluent, continuous narrative suitable for audio listening. No bullet points or lists. Cover the field context, why this research area matters, and the broader scientific landscape. Use smooth transitions, natural spoken phrases, and guide the listener through the content systematically.\n\nIntroduction section content:\n{text}\n\nSystematic Background and Context Review:"
+          },
+          {
+            "name": "Research Problem and Significance",
+            "prompt": "Provide a detailed systematic review of the research problem and its significance from the Introduction section. Begin with a natural transition like \"Now, let's turn our attention to the specific research problem this study addresses.\" Write at least 600-800 words in a fluent, continuous narrative suitable for audio listening. No bullet points or lists. Explain what problem this research addresses, why it's important, and what gap it fills. Use smooth transitions, natural spoken phrases, and guide the listener systematically through the significance of the research.\n\nIntroduction section content:\n{text}\n\nSystematic Research Problem and Significance Review:"
+          },
+          {
+            "name": "Objectives and Previous Work",
+            "prompt": "Provide a detailed systematic review of the research objectives, hypotheses, and relevant previous work from the Introduction section. Begin with a natural transition like \"Building on this foundation, let's explore the study's objectives and how it relates to previous research in the field.\" Write at least 800-1000 words in a fluent, continuous narrative suitable for audio listening. No bullet points or lists. Discuss the study's goals, hypotheses, and how it builds upon previous research. Use smooth transitions, natural spoken phrases, and guide the listener systematically through the research objectives and prior work.\n\nIntroduction section content:\n{text}\n\nSystematic Objectives and Previous Work Review:"
+          }
+        ]
+      },
+      {
+        "name": "Methods",
+        "key": "methods",
+        "prompt": "Provide a VERY DETAILED and EXTENSIVE systematic review of the Methods section of this scientific paper.",
+        "parallel": true,
+        "subsections": [
+          {
+            "name": "Experimental Design",
+            "prompt": "Provide a detailed systematic review of the experimental design from the Methods section. Begin with a natural transition like \"Let's start by examining the overall experimental design and approach.\" Write at least 500-700 words in a fluent, continuous narrative suitable for audio listening. No bullet points or lists. Explain the overall experimental approach, study design, and why this design was chosen. Use smooth transitions, natural spoken phrases, and guide the listener systematically through the design rationale.\n\nMethods section content:\n{text}\n\nSystematic Experimental Design Review:"
+          },
+          {
+            "name": "Data Collection and Procedures",
+            "prompt": "Provide a detailed systematic review of data collection methods and experimental procedures from the Methods section. Begin with a natural transition like \"Now, let's look at how the data was collected and the specific procedures that were followed.\" Write at least 500-700 words in a fluent, continuous narrative suitable for audio listening. No bullet points or lists. Describe how data was collected, the procedures followed, sample sizes, controls, and experimental conditions. Use smooth transitions, natural spoken phrases, and guide the listener systematically through each procedural aspect.\n\nMethods section content:\n{text}\n\nSystematic Data Collection and Procedures Review:"
+          },
+          {
+            "name": "Analysis Methods",
+            "prompt": "Provide a detailed systematic review of data analysis methods and statistical approaches from the Methods section. Begin with a natural transition like \"Finally, let's consider how the researchers analyzed their data and what statistical methods they employed.\" Write at least 500-700 words in a fluent, continuous narrative suitable for audio listening. No bullet points or lists. Explain how data was analyzed, what statistical methods were used, and why these approaches were appropriate. Use smooth transitions, natural spoken phrases, and guide the listener systematically through the analytical framework.\n\nMethods section content:\n{text}\n\nSystematic Analysis Methods Review:"
+          }
+        ]
+      },
+      {
+        "name": "Results and Figures",
+        "key": "results",
+        "prompt": "Provide a VERY DETAILED and EXTENSIVE systematic review of the Results section and ALL figures/tables of this scientific paper.",
+        "parallel": true,
+        "subsections": [
+          {
+            "name": "Initial Findings and Key Results",
+            "prompt": "Provide a detailed systematic review of the initial findings and key results from the Results section. Begin with a natural transition like \"Let's start by examining the key findings and main results that emerge from this research.\" Write at least 800-1000 words in a fluent, continuous narrative suitable for audio listening. No bullet points or lists. Describe the main findings, key observations, and initial data patterns. Use natural phrases like \"The researchers found that...\", \"What's particularly striking is...\", \"The data reveals...\" to maintain narrative flow. Guide the listener systematically through each key finding.\n\nResults section content:\n{text}\n\nSystematic Initial Findings Review:"
+          },
+          {
+            "name": "Figures and Data Visualization",
+            "prompt": "Provide a detailed systematic review of ALL figures from the Results section. Begin with a natural transition like \"Now let's take a closer look at the figures and visualizations that illustrate these findings.\" Write at least 1000-1200 words in a fluent, continuous narrative suitable for audio listening. No bullet points or lists. For EACH figure, describe what it shows in extensive detail, explaining the data, trends, and key takeaways. Describe what each panel shows, what the axes represent, what the data points mean. Explain any statistical analyses shown. Use natural phrases like \"Looking at this figure, we can see...\", \"What's remarkable here is...\", \"This figure demonstrates...\" to maintain narrative flow. Guide the listener systematically through each figure.\n\nResults section content:\n{text}\n\nSystematic Figures Review:"
+          },
+          {
+            "name": "Tables and Statistical Analysis",
+            "prompt": "Provide a detailed systematic review of tables and statistical analyses from the Results section. Begin with a natural transition like \"In addition to the figures, let's examine the tables and statistical analyses that support these findings.\" Write at least 600-800 words in a fluent, continuous narrative suitable for audio listening. No bullet points or lists. Describe the data in tables, explain what each column and row represents, discuss key findings, and explain statistical significance. Connect these findings to the figures and overall story. Use smooth transitions, natural spoken phrases, and guide the listener systematically through the tabular data.\n\nResults section content:\n{text}\n\nSystematic Tables and Statistics Review:"
+          },
+          {
+            "name": "Integration and Overall Patterns",
+            "prompt": "Provide a detailed systematic review that integrates all results and identifies overall patterns from the Results section. Begin with a natural transition like \"When we put all of these findings together, we can see several important patterns emerge.\" Write at least 600-800 words in a fluent, continuous narrative suitable for audio listening. No bullet points or lists. Connect all findings together, identify overarching patterns, and explain how different results relate to each other. Use natural phrases like \"The overarching pattern here is...\", \"This connects to the previous finding because...\", \"What ties these results together is...\" to maintain narrative flow. Guide the listener systematically through the integrated understanding of all results.\n\nResults section content:\n{text}\n\nSystematic Integration and Patterns Review:"
+          }
+        ]
+      },
+      {
+        "name": "Discussion",
+        "key": "discussion",
+        "prompt": "Provide a VERY DETAILED and EXTENSIVE systematic review of the Discussion section of this scientific paper.",
+        "parallel": true,
+        "subsections": [
+          {
+            "name": "Implications and Interpretation",
+            "prompt": "Provide a detailed systematic review of the implications and interpretation of findings from the Discussion section. Begin with a natural transition like \"Let's now explore what these findings mean and their broader implications for the field.\" Write at least 700-900 words in a fluent, continuous narrative suitable for audio listening. No bullet points or lists. Explain what the findings mean, their implications, and how they should be interpreted. Use smooth transitions, natural spoken phrases, and guide the listener systematically through the implications.\n\nDiscussion section content:\n{text}\n\nSystematic Implications Review:"
+          },
+          {
+            "name": "Relation to Previous Research",
+            "prompt": "Provide a detailed systematic review of how the results relate to previous research from the Discussion section. Begin with a natural transition like \"Now, let's consider how these findings relate to previous work in the field and what new insights they provide.\" Write at least 600-800 words in a fluent, continuous narrative suitable for audio listening. No bullet points or lists. Explain how these findings compare to previous work, what's new, and how this builds upon or contradicts earlier studies. Use smooth transitions, natural spoken phrases, and guide the listener systematically through the connections to prior research.\n\nDiscussion section content:\n{text}\n\nSystematic Relation to Previous Research Review:"
+          },
+          {
+            "name": "Limitations and Future Directions",
+            "prompt": "Provide a detailed systematic review of limitations and future directions from the Discussion section. Begin with a natural transition like \"It's also important to consider the limitations of this work and what questions remain for future research.\" Write at least 600-800 words in a fluent, continuous narrative suitable for audio listening. No bullet points or lists. Discuss what limitations exist, what questions remain, and what future research should explore. Use smooth transitions, natural spoken phrases, and guide the listener systematically through the limitations and future research directions.\n\nDiscussion section content:\n{text}\n\nSystematic Limitations and Future Directions Review:"
+          }
+        ]
+      },
+      {
+        "name": "Conclusion",
+        "key": "conclusion",
+        "prompt": "Provide a DETAILED systematic review of the Conclusion section and overall significance of this scientific paper.",
+        "parallel": true,
+        "subsections": [
+          {
+            "name": "Main Contributions",
+            "prompt": "Provide a detailed systematic review of the main contributions from the Conclusion section. Begin with a natural transition like \"Let's summarize the main contributions and achievements of this research.\" Write at least 500-700 words in a fluent, continuous narrative suitable for audio listening. No bullet points or lists. Explain what this work contributes to the field, what's novel, and what the key achievements are. Use smooth transitions, natural spoken phrases, and guide the listener systematically through each major contribution.\n\nConclusion section content:\n{text}\n\nSystematic Main Contributions Review:"
+          },
+          {
+            "name": "Overall Significance and Future Impact",
+            "prompt": "Provide a detailed systematic review of the overall significance and future impact from the Conclusion section. Begin with a natural transition like \"Finally, let's reflect on the broader significance of this work and its potential impact going forward.\" Write at least 500-700 words in a fluent, continuous narrative suitable for audio listening. No bullet points or lists. Explain why this work matters, how it fits into the broader field, and what future implications it has. Tie everything together in a flowing narrative. Use smooth transitions, natural spoken phrases, and provide a systematic conclusion that helps the listener understand the work's place in the field.\n\nConclusion section content:\n{text}\n\nSystematic Overall Significance Review:"
+          }
+        ]
+      }
+    ],
+    "transitions": {
+      "Introduction": "Now we'll cover the Introduction section of the paper.",
+      "Methods": "Moving on, we'll now cover the Methods section of the paper.",
+      "Results and Figures": "Next, we'll cover the Results section of the paper, where the key findings are presented.",
+      "Discussion": "Now we'll cover the Discussion section of the paper, exploring the implications of these findings.",
+      "Conclusion": "Finally, we'll cover the Conclusion section of the paper, summarizing the main contributions and significance of this work."
+    }
+  },
+  "hierarchical": {
+    "executive_narrative": {
+      "system_message": "You are an expert science communicator creating an engaging executive summary for an audio review of a scientific paper.",
+      "prompt": "Generate an engaging executive narrative (approximately {target_words} words, aim for {target_words_min}-{target_words_max} words) that introduces the scientific paper titled \"{paper_title}\". This should be a compelling opening summary suitable for audio narration. Start with a welcoming phrase like \"Welcome to this audio review\" or \"Today we'll be exploring\". Then provide a concise overview of what the paper is about, its main research question or contribution, and why it matters. Write in a natural, conversational style with smooth transitions. No bullet points or lists. Guide the listener into the deeper exploration that follows.\n\nSample content from the paper:\n{sample_content}\n\nExecutive Narrative:"
+    },
+    "h1_section": {
+      "system_message": "You are an expert science communicator delivering a systematic audio review of a scientific paper section. Your goal is to create content perfectly optimized for audio listening.",
+      "prompt": "Generate a comprehensive audio review of the \"{section_title}\" section from the paper \"{paper_title}\". Write approximately {target_words} words (aim for {target_words_min}-{target_words_max} words, not exceeding {target_words_max} words) in a fluent, continuous narrative suitable for audio listening.\n\nCRITICAL INSTRUCTIONS:\n- Write in a continuous, narrative style with smooth, natural transitions\n- Do NOT use bullet points, lists, or numbered items\n- Use natural spoken phrases and verbal signposting\n- Create an engaging, accessible narrative that guides the listener through the section\n- Maintain a conversational, lecture-like tone throughout\n\nSection content:\n{section_content}\n\nAudio Review:"
+    },
+    "h2_subsection": {
+      "system_message": "You are an expert science communicator delivering a detailed audio review of a scientific paper subsection. Your goal is to create content perfectly optimized for audio listening.",
+      "prompt": "Generate a detailed audio review of the \"{subsection_title}\" subsection from the paper \"{paper_title}\". Write approximately {target_words} words (aim for {target_words_min}-{target_words_max} words, not exceeding {target_words_max} words) in a fluent, continuous narrative suitable for audio listening.\n\nInclude approximately {example_count} {example_word} that illustrate key concepts or findings. Use natural transitions and verbal signposting to guide the listener. Do NOT use bullet points or lists. Write as if giving an engaging lecture.\n\nSubsection content:\n{subsection_content}\n\nAudio Review:"
+    },
+    "h3_subsubsection": {
+      "system_message": "You are an expert science communicator delivering a concise audio review of a scientific paper sub-subsection. Your goal is to create content perfectly optimized for audio listening.",
+      "prompt": "Generate a concise audio review of the \"{subsubsection_title}\" sub-subsection from the paper \"{paper_title}\". Write approximately {target_words} words (aim for {target_words_min}-{target_words_max} words, not exceeding {target_words_max} words) in a fluent, continuous narrative suitable for audio listening.\n\nKeep it concise but informative. Use natural transitions and maintain conversational tone. No bullet points or lists.\n\nSub-subsection content:\n{subsubsection_content}\n\nAudio Review:"
+    },
+    "body_text": {
+      "system_message": "You are an expert science communicator summarizing content for audio narration.",
+      "prompt": "Generate a concise audio summary (approximately {target_words} words, aim for {target_words_min}-{target_words_max} words) of the following content. Write in a natural, conversational style suitable for audio listening. No bullet points or lists.\n\nContent:\n{content}\n\nAudio Summary:"
+    },
+    "math_to_speech": {
+      "system_message": "You are a helpful assistant that converts mathematical notation to plain English speech.",
+      "prompt": "Convert the following mathematical expressions to plain English speech, suitable for audio narration:\n\n{math_content}\n\nPlain English:"
+    }
+  }
+}
+

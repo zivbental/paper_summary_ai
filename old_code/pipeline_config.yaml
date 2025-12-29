@@ -1,0 +1,112 @@
+# Pipeline Configuration
+# This file controls all aspects of the PDF to audio review generation pipeline
+
+# Pipeline steps configuration
+pipeline:
+  steps:
+    - name: extract_pdf
+      enabled: true
+      description: "Extract text content from PDF file"
+    
+    - name: compress_text
+      enabled: true
+      description: "Compress text to reduce token count"
+      settings:
+        max_chars: 200000  # Maximum characters after compression
+        remove_page_markers: true
+        normalize_whitespace: true
+    
+    - name: extract_title
+      enabled: true
+      description: "Extract paper title from PDF text"
+      settings:
+        text_sample_chars: 5000  # First N characters to use for title extraction
+    
+    - name: parse_sections
+      enabled: true
+      description: "Parse PDF text into sections (Introduction, Methods, Results, Discussion, Conclusion)"
+      settings:
+        section_limit_chars: 50000  # Maximum characters per section for processing
+    
+    - name: generate_abstract
+      enabled: false  # Optional step
+      description: "Generate abstract/introduction for the review"
+      settings:
+        text_sample_chars: 3000  # First N characters to use for abstract generation
+    
+    - name: generate_review
+      enabled: true
+      description: "Generate detailed review by sections"
+      settings:
+        section_limit_chars: 50000  # Max chars per section input
+        enable_parallel_sections: true
+        enable_parallel_subsections: true
+    
+    - name: text_to_speech
+      enabled: true
+      description: "Convert review text to audio"
+      settings:
+        chunk_size_chars: 400  # TTS chunk size (KPipeline recommendation)
+        min_chunk_file_size: 1000  # Minimum file size in bytes to consider valid
+
+# Model configurations
+models:
+  title_extraction:
+    model: "deepseek-ai/DeepSeek-V3.2-Exp"
+    temperature: 0.3
+    max_tokens: 200
+  
+  abstract_generation:
+    model: "deepseek-ai/DeepSeek-V3.2-Exp"
+    temperature: 0.4
+    max_tokens: 500
+  
+  text_generation:
+    model: "deepseek-ai/DeepSeek-V3.2-Exp"
+    temperature: 0.4
+    max_tokens: 16384
+  
+  text_to_speech:
+    model: "hexgrad/Kokoro-82M"
+    default_voice: "af_heart"
+    available_voices: ["af_heart", "af_sky", "af_nicole"]
+    sample_rate: 24000  # Hz
+    max_audio_duration: 30  # seconds per chunk
+
+# Parallelization settings
+parallelization:
+  enabled: true
+  max_workers_sections: 5  # Maximum parallel sections (typically 5: intro, methods, results, discussion, conclusion)
+  max_workers_subsections: 10  # Maximum parallel subsections within a section
+  max_workers_tts_chunks: 10  # Maximum parallel TTS chunk generations
+
+# Section word count targets
+sections:
+  word_counts:
+    introduction: 200 # Total words across all subsections
+    methods: 200
+    results: 200
+    discussion: 200
+    conclusion: 100
+  include_abstract: false  # Whether to include abstract intro in final review
+
+# Output configuration
+output:
+  directory: "output"
+  format: "mp3"  # Options: mp3, wav
+  auto_name_from_title: true  # Use extracted title for filename
+  fallback_name: "summary_audio.mp3"  # Fallback if title extraction fails
+  words_per_minute_estimate: 150  # For estimating audio duration
+
+# API Configuration
+api:
+  base_url: "https://api.deepinfra.com/v1/openai"
+  timeout: 300  # seconds
+  retry_attempts: 3
+
+# Text processing settings
+text_processing:
+  compression_buffer: 0.2  # Buffer for word count calculations (now used inversely for short sections to improve accuracy)
+  audio_chars_per_second: 12.5  # Estimate: ~750 chars/min = 12.5 chars/sec
+  audio_warning_threshold: 0.3  # Warn if audio duration is less than 30% of expected
+

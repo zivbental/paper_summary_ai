@@ -1,0 +1,76 @@
+# Processing Configuration for Hierarchical PDF to Audio Pipeline
+# This config controls how PDFs are processed into audio scripts
+
+# Processing settings
+processing:
+  # Total word count target for entire output script
+  total_script_target: 5000
+  
+  # Detail level multiplier (0.5x = concise, 1.0x = balanced, 2.0x = comprehensive)
+  # Controls verbosity and example count
+  detail_level: 1.0
+  
+  # Executive narrative (opening summary) length in words
+  # This is overridden by word_allocation.executive_narrative_percent if set
+  executive_narrative_length: 120
+  
+  # Enable verbal signposting (natural transitions like "Now let's examine...")
+  verbal_signposting: true
+
+# Word allocation strategy
+word_allocation:
+  # Percentage of total_script_target allocated to executive narrative
+  executive_narrative_percent: 2
+  
+  # Percentage allocated to introduction section
+  introduction_percent: 15
+  
+  # Percentage allocated to conclusion section
+  conclusion_percent: 10
+  
+  # How to split remaining words among body sections:
+  # "equal" - split equally
+  # "weighted" - weight by content size
+  body_sections_split: "equal"
+
+# Hierarchy processing settings
+hierarchy:
+  # Minimum word count in source node to process it
+  min_node_size: 50
+  
+  # Maximum depth to process (-1 = all levels)
+  # 1 = H1 only, 2 = H1 and H2, 3 = H1, H2, and H3
+  max_depth: 3
+  
+  # PDF parser options (passed to Docling)
+  pdf_options:
+    enable_table_structure: true
+    enable_ocr: false
+
+# Math conversion settings
+math_conversion:
+  # Enable math-to-speech conversion
+  enabled: true
+  
+  # Verbose math mode: "alpha equals beta" vs "a equals b"
+  verbose_math: true
+
+# Model configuration for text generation
+model:
+  # DeepInfra model name
+  text_model: "deepseek/deepseek-chat"
+  
+  # Temperature for generation (0.0-1.0, lower = more deterministic)
+  temperature: 0.7
+  
+  # Maximum tokens to generate per API call
+  max_tokens: 4096
+
+# Text-to-Speech configuration (inherited from pipeline_config.yaml if available)
+# This section is optional - TTS settings may be in a separate config file
+tts:
+  model: "kokoro-82m"
+  voice: "af_heart"
+  chunk_size: 1000
+  merge_chunks: true
+

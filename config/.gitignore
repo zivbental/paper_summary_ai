@@ -1,0 +1,5 @@
+# Exclude API keys and sensitive config files
+*.key
+*.secret
+local_config.yaml
+
